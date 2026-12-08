@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nard – brädspelet från Persien</title>
+<meta name="description" content="Nard (takhte nard) är brädspelet från Persien, släkt med backgammon. Två tärningar, 15 pjäser var, slå ut ensamma pjäser och flytta hem först. Lär dig spelet, spela mot Kotten eller två på samma skärm. Sannolikhet och huvudräkning. Utan pengar och utan dubbleringskub. Fungerar offline.">
+<meta name="theme-color" content="#f4e7c9">
+<meta name="skolappar:version" content="1">
+<meta name="skolappar:updated" content="2026-12-08">
+<link rel="canonical" href="https://nard.skolappar.org/">
+<meta property="og:title" content="Nard – brädspelet från Persien">
+<meta property="og:description" content="Två tärningar, 15 pjäser och mycket huvudräkning. Persiens gamla brädspel, släkt med backgammon.">
+<meta property="og:url" content="https://nard.skolappar.org/">
+<meta property="og:image" content="https://nard.skolappar.org/delningsbild.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="sv_SE">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-180.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="varlden.css">
+<link rel="stylesheet" href="spel.css">
+</head>
+<body>
+<header class="vl-top">
+  <button class="vl-knapp ljus liten" data-visa="meny" id="tillMeny">Meny</button>
+  <h1>Nard <small>· Iran</small></h1>
+</header>
+<main>
+  <section class="vl-skarm syns" id="meny">
+    <div class="vl-meny">
+      <p class="ingress">Ett brädspel från Persien, det som i dag är Iran. Kasta två tärningar, flytta dina 15 pjäser runt brädet och få ut alla först. Ensamma pjäser kan slås ut!</p>
+      <div class="vl-val">
+        <button class="vl-knapp" id="b-lar">Lär dig spelet</button>
+        <div class="vl-ruta">
+          <h2>Spela mot Kotten</h2>
+          <div class="vl-nivaer">
+            <button class="vl-knapp" id="b-snall">Snäll</button>
+            <button class="vl-knapp korall" id="b-klurig">Klurig</button>
+          </div>
+        </div>
+        <button class="vl-knapp" id="b-tva">Två spelare</button>
+        <button class="vl-knapp ljus" data-visa="ursprung">Var kommer spelet ifrån?</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="vl-skarm" id="spel">
+    <div class="na-spel">
+      <div class="na-bradet"><svg id="brade" role="img" aria-label="Brädet med 24 spetsar"></svg></div>
+      <div class="na-sida">
+        <div class="na-spelare" id="spelare"></div>
+        <div class="vl-prat"><img id="kottenbild" src="kotten/hej-utan.svg" alt="Kotten"><p id="prat" aria-live="polite"></p></div>
+        <div class="na-rad">
+          <div class="na-tarningar" id="tarningar"></div>
+          <button class="vl-knapp gul na-kasta" id="kasta">Kasta tärningarna</button>
+          <button class="vl-knapp ljus liten" id="angra">Ångra</button>
+        </div>
+        <div class="na-slut" id="slut" hidden>
+          <button class="vl-knapp" id="igen">Spela igen</button>
+          <button class="vl-knapp ljus" data-visa="meny">Till menyn</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="vl-skarm" id="ursprung"></section>
+</main>
+<footer class="vl-fot">
+  <details>
+    <summary>För dig som är vuxen</summary>
+    <p>Nard – i Iran ofta <i>takhte nard</i> – är ett brädspel från Persien och släkt med backgammon. Två spelare flyttar 15 pjäser var åt motsatt håll runt 24 spetsar, efter två tärningar. En ensam pjäs kan slås ut, två eller fler stänger spetsen, och den som först får ut alla sina pjäser vinner.</p>
+    <p>Spelet tränar huvudräkning (hur långt har jag kvar?), sannolikhet med två tärningar och att väga risker. Vi spelar utan pengar och utan dubbleringskub.</p>
+    <p>Inga konton, ingen reklam, inget skickas någonstans. <a href="larare.html">Läs mer på lärarsidan</a>.</p>
+  </details>
+  <p class="vl-version">Version 1 · uppdaterad 2026-12-08 · <a href="larare.html">För lärare</a></p>
+</footer>
+<script src="kotten.js"></script>
+<script src="sma-ljud.js"></script>
+<script src="varlden.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

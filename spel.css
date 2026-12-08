@@ -1,0 +1,45 @@
+/* Nard – the game screen. The board is drawn in landscape units and turned a quarter in portrait. */
+.na-spel { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 10px 12px; }
+.na-bradet { width: 100%; display: flex; justify-content: center; }
+#brade { display: block; height: auto; width: min(100%, calc((100dvh - 290px) * 0.699)); min-width: 260px; touch-action: manipulation; }
+#brade.liggande { width: min(100%, calc((100dvh - 250px) * 1.431)); }
+.na-sida { width: 100%; max-width: 560px; display: flex; flex-direction: column; gap: 8px; }
+.na-spelare { display: flex; gap: 8px; }
+.na-spelare div { flex: 1; background: var(--cream); border-radius: 14px; padding: 5px 10px; display: flex; align-items: center; gap: 8px;
+  border: 3px solid transparent; font-weight: 700; min-width: 0; font-size: 15px; }
+.na-spelare div.tur { border-color: var(--star); }
+.na-spelare .pj { width: 22px; height: 22px; border-radius: 50%; flex: none; }
+.na-spelare .pj.v { background: #f6efe0; border: 2px solid #a88f5e; }
+.na-spelare .pj.s { background: #3b2f2a; border: 2px solid #1d1714; }
+.na-spelare .namn { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.na-spelare small { margin-left: auto; color: var(--dim); white-space: nowrap; font-weight: 600; }
+.na-rad { display: flex; align-items: center; gap: 10px; }
+.na-tarningar { display: flex; gap: 6px; flex: none; min-width: 100px; }
+.na-tarningar svg { width: 48px; height: 48px; }
+.na-tarningar svg.liten { width: 34px; height: 34px; }
+.na-tarningar svg.anvand { opacity: .3; }
+.na-tarningar svg.rullar { animation: na-rull .45s ease-out; }
+@keyframes na-rull { 0% { transform: rotate(-200deg) scale(.6); } 100% { transform: none; } }
+.na-kasta { flex: 1; min-height: 56px; font-size: 19px; }
+.na-slut { display: flex; gap: 10px; }
+.na-slut .vl-knapp { flex: 1; }
+#brade .hit { fill: transparent; cursor: pointer; }
+#brade .mal { fill: rgba(247, 201, 72, .55); animation: na-lys .8s ease-in-out infinite alternate; pointer-events: none; }
+@keyframes na-lys { from { opacity: .5; } to { opacity: 1; } }
+#brade .kan { stroke: #f7c948; stroke-width: 5; }
+#brade .vald { stroke: #e0694d; stroke-width: 6; }
+#brade text { font: 700 15px ui-rounded, "Trebuchet MS", system-ui, sans-serif; pointer-events: none; }
+@media (min-aspect-ratio: 1/1) and (min-width: 640px) {
+  .na-spel { flex-direction: row; align-items: flex-start; justify-content: center; }
+  .na-bradet { width: auto; flex: 1; max-width: calc((100dvh - 90px) * 1.431); }
+  #brade.liggande { width: 100%; }
+  .na-sida { width: 300px; flex: none; }
+  .na-spelare { flex-direction: column; }
+  .na-rad { flex-wrap: wrap; }
+  .na-tarningar { width: 100%; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) { #brade .mal { animation: none; } .na-tarningar svg.rullar { animation: none; } }
+@media (max-width: 440px) {
+  .na-spelare div { flex-wrap: wrap; row-gap: 0; padding: 4px 10px; }
+  .na-spelare small { margin-left: 30px; flex-basis: 100%; font-size: 13px; }
+}
