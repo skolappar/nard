@@ -1,5 +1,5 @@
 /* Nard – offline after the first visit. */
-const CACHE = 'varlden-nard-v1';
+const CACHE = 'varlden-nard-v2';
 const ASSETS = [
   './', 'index.html', 'app.js', 'spel.css', 'varlden.js', 'varlden.css', 'kotten.js', 'sma-ljud.js', 'larare.html',
   'manifest.webmanifest', 'icon-180.png', 'icon-512.png',
