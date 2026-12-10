@@ -52,6 +52,12 @@ main { flex: 1; width: 100%; }
 .vl-prat img { width: 56px; height: 56px; flex: none; }
 .vl-prat p { margin: 0; background: var(--cream); border-radius: 16px; padding: 8px 12px; font-size: 18px; font-weight: 700; position: relative; flex: 1; min-height: 44px; display: flex; align-items: center; }
 .vl-prat p::before { content: ""; position: absolute; left: -8px; top: 50%; margin-top: -8px; border: 8px solid transparent; border-left: 0; border-right-color: var(--cream); }
+/* Where the board shares the height with the bubble (everything but the side-by-side layout of a wide
+   screen), the bubble keeps the height of two lines; varlden.js gives a longer text a smaller font. */
+@media not all and (min-aspect-ratio: 1/1), not all and (min-width: 640px) {
+  .vl-skarm .vl-prat { --rader: 2; }
+  .vl-skarm .vl-prat p { min-height: 68px; }
+}
 
 /* "Var kommer spelet ifrån?" */
 .vl-ursprung { max-width: 760px; margin: 0 auto; padding: 14px 16px 8px; }

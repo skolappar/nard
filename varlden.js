@@ -6,6 +6,7 @@
    VL.ljud(namn)         small sounds made in the browser: tarning, ratt, fel, vinst, plock, plats.
    VL.fest()             a short shower of paper bits.
    VL.sparr()            no tap counts for 450 ms (call it when the game moves on by itself).
+   VL.passa(cfg)         sizes the board so the whole game is in view without scrolling (below).
    Nothing is fetched from the web; everything here is drawn from the numbers below. */
 (function () {
   'use strict';
@@ -227,12 +228,130 @@
     setTimeout(function () { d.remove(); }, 2600);
   }
 
+  /* ---- the game fits the screen --------------------------------------------------------
+     VL.passa(cfg) sizes the board so that the whole game – the top row, the board, Kotten's
+     bubble and the buttons – is in view without scrolling (small children do not know they can
+     scroll). It counts the real heights: it tries a size, measures where the game screen ends and
+     corrects. cfg:
+       ram      the game's container; its bottom edge (padding included) must be in view
+       satt(x)  sets the board's size x (the game decides what x is: a width, a cell)
+       max()    the largest x the width allows (after satt(null))
+       min      the smallest x worth having
+       steg     optional: the step x is rounded down to (1)
+       lagen    optional: class names on ram to try, one layout each ('' = none); the layout that
+                gives the largest board wins (a later one only if it is clearly larger)
+       byt(l)   optional: called when the layout changes (to draw the board for it)
+       aktiv()  optional: false when the game sizes itself (e.g. a layout this does not handle)
+     Call VL.passa() (no argument) when a game starts; it runs again by itself on resize. During
+     one game the board only shrinks (when the bubble or the buttons grow), so it does not jump
+     under the child's finger.
+     Kotten's bubble keeps two lines where the board shares the height (the CSS sets --rader): a
+     longer text gets a smaller font first. */
+  var P = null, nuX = null, ivag = false, vantar = 0;
+  function nedre() { return P.ram.getBoundingClientRect().bottom + (window.scrollY || 0); }
+  function over(x) { P.satt(x); return nedre() - window.innerHeight; }
+  /* the largest x that fits (secant steps: the height is close to linear in x) */
+  function basta() {
+    var x1 = Math.max(P.min, P.max()), o1 = over(x1), k = 0;
+    if (o1 <= 0.5) return x1;
+    var x2 = Math.max(P.min, x1 * 0.8), o2 = over(x2), bra = o2 <= 0.5 ? x2 : null;
+    for (var i = 0; i < 6; i++) {
+      k = (o1 - o2) / (x1 - x2);
+      if (!(k > 0.02)) break;                              /* the board does not decide the height */
+      var x3 = Math.max(P.min, Math.min(x1, x2 - o2 / k));
+      if (Math.abs(x3 - x2) < 0.5) break;
+      x1 = x2; o1 = o2; x2 = x3; o2 = over(x2);
+      if (o2 <= 0.5 && (bra === null || x2 > bra)) bra = x2;
+    }
+    if (bra === null) return k > 0.02 ? P.min : Math.max(P.min, P.max());
+    var d = P.steg || 1, x = Math.floor(bra / d) * d;
+    while (x > P.min && over(x) > 0.5) x -= d;
+    return x;
+  }
+  function synlig() { return P && P.ram.offsetParent !== null && (!P.aktiv || P.aktiv()); }
+  function satsLage(l) {
+    (P.lagen || []).forEach(function (m) { if (m) P.ram.classList.toggle(m, m === l); });
+    if (P.byt && P.ram.getAttribute('data-lage') !== l) { P.ram.setAttribute('data-lage', l); P.byt(l); }
+  }
+  /* a new game or a new screen size: try every layout from the largest board */
+  function passaNytt() {
+    if (!P || ivag) return;
+    if (!synlig()) {
+      if (P.ram.offsetParent !== null) { satsLage(''); P.satt(null); }
+      nuX = null;
+      return;
+    }
+    ivag = true;
+    try {
+      document.querySelectorAll('.vl-prat p').forEach(rymPrat);
+      var lagen = P.lagen || [''], bastX = -1, bastL = '';
+      lagen.forEach(function (l, i) {
+        satsLage(l);
+        P.satt(null);
+        var x = basta();
+        if (i === 0 || x > bastX * 1.03) { bastX = x; bastL = l; }
+      });
+      satsLage(bastL);
+      nuX = bastX;
+      P.satt(nuX);
+    } finally { ivag = false; }
+  }
+  /* during a game: smaller if something grew, never larger */
+  function krymp() {
+    if (!P || ivag || nuX === null || !synlig()) return;
+    if (nedre() - window.innerHeight <= 0.5) return;
+    ivag = true;
+    try {
+      var x = Math.min(nuX, basta());
+      nuX = x;
+      P.satt(nuX);
+    } finally { ivag = false; }
+  }
+  function passa(cfg) {
+    if (cfg) P = cfg;
+    passaNytt();
+  }
+  /* Kotten's bubble: two lines (or three a little smaller) before it grows */
+  function rymPrat(p) {
+    p.style.fontSize = ''; p.style.lineHeight = '';
+    var rader = parseFloat(getComputedStyle(p.parentNode).getPropertyValue('--rader')) || 0;
+    if (!rader || !p.offsetHeight) return;
+    var cs = getComputedStyle(p), f = parseFloat(cs.fontSize);
+    var lh = parseFloat(cs.lineHeight) || f * 1.45;
+    var tak = Math.ceil(rader * lh + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom)) + 1;
+    while (p.offsetHeight > tak && f > 14) {
+      f--;
+      p.style.fontSize = f + 'px';
+      p.style.lineHeight = f < 17 ? '1.2' : '';
+    }
+  }
+  window.addEventListener('resize', function () {
+    clearTimeout(vantar);
+    vantar = setTimeout(passaNytt, 60);
+  });
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.vl-prat p').forEach(function (p) {
+      if (window.MutationObserver) {
+        new MutationObserver(function () { rymPrat(p); krymp(); }).observe(p, { childList: true, characterData: true, subtree: true });
+      }
+    });
+    if (window.ResizeObserver) {
+      var ram = 0;
+      var ro = new ResizeObserver(function () {
+        /* after this frame: resizing inside the callback would loop */
+        cancelAnimationFrame(ram);
+        ram = requestAnimationFrame(krymp);
+      });
+      document.querySelectorAll('.vl-skarm').forEach(function (s) { ro.observe(s); });
+    }
+  });
+
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
   }
 
   window.VL = {
-    ursprung: ursprung, visa: visa, ljud: ljud, fest: fest, esc: esc, avstandKm: avstandKm, sparr: sparr,
+    ursprung: ursprung, visa: visa, ljud: ljud, fest: fest, esc: esc, avstandKm: avstandKm, sparr: sparr, passa: passa,
     narVisas: function (f) { lyssnare.push(f); },
     tyst: function (v) { tyst = !!v; }
   };

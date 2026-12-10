@@ -1,8 +1,11 @@
 /* Nard – the game screen. The board is drawn in landscape units and turned a quarter in portrait. */
-.na-spel { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 10px 12px; }
+/* The board's size is set by app.js (VL.passa): as large as the width allows while the players, the
+   bubble and the dice row stay in view without scrolling. On a phone the board lies down (.tvars) when
+   that gives larger points. */
+.na-spel { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 8px 12px;
+  padding-bottom: max(8px, env(safe-area-inset-bottom)); }
 .na-bradet { width: 100%; display: flex; justify-content: center; }
-#brade { display: block; height: auto; width: min(100%, calc((100dvh - 290px) * 0.699)); min-width: 260px; touch-action: manipulation; }
-#brade.liggande { width: min(100%, calc((100dvh - 250px) * 1.431)); }
+#brade { display: block; height: auto; width: 100%; touch-action: manipulation; }
 .na-sida { width: 100%; max-width: 560px; display: flex; flex-direction: column; gap: 8px; }
 .na-spelare { display: flex; gap: 8px; }
 .na-spelare div { flex: 1; background: var(--cream); border-radius: 14px; padding: 5px 10px; display: flex; align-items: center; gap: 8px;
@@ -20,7 +23,8 @@
 .na-tarningar svg.anvand { opacity: .3; }
 .na-tarningar svg.rullar { animation: na-rull .45s ease-out; }
 @keyframes na-rull { 0% { transform: rotate(-200deg) scale(.6); } 100% { transform: none; } }
-.na-kasta { flex: 1; min-height: 56px; font-size: 19px; }
+.na-kasta { flex: 1; min-width: 0; min-height: 56px; font-size: 19px; }
+@media (max-width: 359px) { .na-kasta { font-size: 17px; padding-left: 10px; padding-right: 10px; } }
 .na-slut { display: flex; gap: 10px; }
 .na-slut .vl-knapp { flex: 1; }
 #brade .hit { fill: transparent; cursor: pointer; }
@@ -31,8 +35,8 @@
 #brade text { font: 700 15px ui-rounded, "Trebuchet MS", system-ui, sans-serif; pointer-events: none; }
 @media (min-aspect-ratio: 1/1) and (min-width: 640px) {
   .na-spel { flex-direction: row; align-items: flex-start; justify-content: center; }
+  .na-spel { gap: 10px; padding: 10px 12px; }
   .na-bradet { width: auto; flex: 1; max-width: calc((100dvh - 90px) * 1.431); }
-  #brade.liggande { width: 100%; }
   .na-sida { width: 300px; flex: none; }
   .na-spelare { flex-direction: column; }
   .na-rad { flex-wrap: wrap; }
@@ -42,4 +46,11 @@
 @media (max-width: 440px) {
   .na-spelare div { flex-wrap: wrap; row-gap: 0; padding: 4px 10px; }
   .na-spelare small { margin-left: 30px; flex-basis: 100%; font-size: 13px; }
+  /* the dice, Kasta and Ångra share one row on a phone: smaller dice, four of them two by two */
+  .na-rad { gap: 8px; }
+  .na-tarningar { min-width: 86px; gap: 6px; }
+  .na-tarningar svg { width: 40px; height: 40px; }
+  .na-tarningar.fyra { min-width: 0; display: grid; grid-template-columns: repeat(2, 26px); gap: 4px; }
+  .na-tarningar.fyra svg, .na-tarningar svg.liten { width: 26px; height: 26px; }
+  #angra { padding-left: 10px; padding-right: 10px; }
 }

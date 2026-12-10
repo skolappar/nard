@@ -189,11 +189,13 @@ function spetsGeo(i) {
   return { x: kolX(i - 12), top: true };
 }
 function liggande() { const W = document.documentElement.clientWidth, H = window.innerHeight; return W / H >= 1 && W >= 640; }
+/* the board lies down: on a wide screen, or on a phone where that gives larger points (.tvars) */
+function bradLigger() { return liggande() || $('.na-spel').classList.contains('tvars'); }
 function el(name, a, parent) { const e = document.createElementNS(SVGNS, name); for (const k in a) e.setAttribute(k, a[k]); if (parent) parent.appendChild(e); return e; }
 
 function rita() {
   const svg = $('#brade');
-  const lig = liggande();
+  const lig = bradLigger();
   svg.setAttribute('viewBox', lig ? `0 0 ${BW} ${BH}` : `0 0 ${BH} ${BW}`);
   svg.classList.toggle('liggande', lig);
   svg.innerHTML = '';
@@ -251,12 +253,15 @@ function rita() {
     const p = G.tur;
     el('rect', { class: 'mal', x: BW - TRAY + 6, y: p === 0 ? BH / 2 + 6 : FR, width: TRAY - 6 - FR + 10, height: BH / 2 - FR - 6, rx: 8 }, g);
   }
-  /* tap areas */
+  /* tap areas: each point's whole strip, out over the frame at the edges (the points are narrow on
+     a phone; the neighbours' strips are never covered) */
+  const kant = kolX(11) + PW;
   for (let i = 0; i < 24; i++) {
     const { x, top } = spetsGeo(i);
-    el('rect', { class: 'hit', 'data-p': i, x, y: top ? FR : BH / 2, width: PW, height: BH / 2 - FR }, g);
+    const x0 = x === FR ? 0 : x, x1 = x + PW === kant ? BW - TRAY : x + PW;
+    el('rect', { class: 'hit', 'data-p': i, x: x0, y: top ? 0 : BH / 2, width: x1 - x0, height: BH / 2 }, g);
   }
-  el('rect', { class: 'hit', 'data-p': 'bar', x: FR + 6 * PW, y: FR, width: BAR, height: BH - 2 * FR }, g);
+  el('rect', { class: 'hit', 'data-p': 'bar', x: FR + 6 * PW, y: 0, width: BAR, height: BH }, g);
   el('rect', { class: 'hit', 'data-p': 'av', x: BW - TRAY, y: 0, width: TRAY, height: BH }, g);
 }
 function pjas(g, cx, cy, p, kan, vald, ny) {
@@ -275,6 +280,7 @@ function tarningSvg(v, cls) {
 function visaTarningar(rull) {
   const anv = G.kvar.slice();
   const liten = G.tarn.length > 2;
+  $('#tarningar').classList.toggle('fyra', liten);
   $('#tarningar').innerHTML = G.tarn.map((v) => {
     const i = anv.indexOf(v);
     const used = i < 0;
@@ -301,7 +307,7 @@ function nyttSpel(mode, niva) {
   G.tut = mode === 'lar' ? 0 : -1;
   $('#slut').hidden = true;
   VL.visa('spel');
-  if (mode === 'lar') { tutStart(); return; }
+  if (mode === 'lar') { tutStart(); VL.passa(); return; }
   /* who starts: one die each, the higher starts and plays both numbers */
   let a, b;
   do { a = 1 + Math.floor(Math.random() * 6); b = 1 + Math.floor(Math.random() * 6); } while (a === b);
@@ -312,6 +318,7 @@ function nyttSpel(mode, niva) {
   prat(`${nm[0]} slog ${a} och ${nm[1].toLowerCase() === 'kotten' ? 'jag' : nm[1]} slog ${b}. ${vem} med ${Math.max(a, b)} och ${Math.min(a, b)}.`);
   G.fas = 'start'; G.tarn = [a, b]; G.kvar = [];
   uppdatera(true);
+  VL.passa();
   const kod = G.kod;
   setTimeout(() => { if (kod === G.kod) { VL.sparr(); borjaTur([a, b], true); } }, snabb ? 0 : 2200);
 }
@@ -541,6 +548,17 @@ $('#brade').addEventListener('click', (e) => {
   if (h) tryck(h.dataset.p === 'bar' || h.dataset.p === 'av' ? h.dataset.p : +h.dataset.p);
 });
 window.addEventListener('resize', () => { if (G.fas !== 'meny') rita(); });
+/* portrait: the board as large as the width allows while the whole game stays in view
+   (landscape: the CSS sets it beside the side column) */
+/* x is the width of one point in px, so that the layouts compare by what the child taps */
+const bradBredd = () => (bradLigger() ? BW : BH) / PW;
+VL.passa({
+  ram: $('.na-spel'), min: 12, steg: 0.05, lagen: ['', 'tvars'],
+  aktiv() { return !liggande(); },
+  byt() { rita(); },
+  satt(x) { $('#brade').style.maxWidth = x == null ? '' : (x * bradBredd()) + 'px'; },
+  max() { return $('#brade').getBoundingClientRect().width / bradBredd(); }
+});
 VL.ursprung($('#ursprung'), URSPRUNG);
 VL.narVisas((id) => { if (id !== 'spel') { G.kod++; G.fas = 'meny'; } });
 G.angra = [];

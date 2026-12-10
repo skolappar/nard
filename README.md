@@ -7,7 +7,8 @@ Inga insatser och ingen dubbleringstärning.
 - `index.html` – sidan: meny, brädet, "Var kommer spelet ifrån?" och rutan "För dig som är vuxen".
 - `app.js` – motorn (rena funktioner), spelet, handledningen, Kotten och testkroken `window.__nard`.
 - `spel.css` – brädets utseende. Brädet ritas liggande (24 spetsar i två rader) och vrids ett kvarts varv på
-  stående skärmar. `varlden.js` + `varlden.css` – seriens gemensamma ram, samma filer i alla spel i serien.
+  stående skärmar – utom på telefoner där det liggande brädet ger större spetsar. Storleken sätts av
+  `VL.passa` så att tärningarna och Kasta alltid syns utan att man scrollar. `varlden.js` + `varlden.css` – seriens gemensamma ram, samma filer i alla spel i serien.
 - `kotten.js`, `kotten/` – maskoten, `sma-ljud.js` – tyst pet-lager.
 - `larare.html` – för lärare: regler, vad eleven tränar, Lgr22, historia med källor, AI.
 - `sw.js`, `manifest.webmanifest` – fungerar offline. Inga anrop till nätet när man spelar.
