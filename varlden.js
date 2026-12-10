@@ -5,6 +5,7 @@
    VL.visa(id)           shows one screen (<section class="vl-skarm" id=...>).
    VL.ljud(namn)         small sounds made in the browser: tarning, ratt, fel, vinst, plock, plats.
    VL.fest()             a short shower of paper bits.
+   VL.sparr()            no tap counts for 450 ms (call it when the game moves on by itself).
    Nothing is fetched from the web; everything here is drawn from the numbers below. */
 (function () {
   'use strict';
@@ -132,6 +133,37 @@
     return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; });
   }
 
+  /* ---- dubbeltryck ------------------------------------------------------------------------
+     Ett andra tryck på samma ruta, pjäs eller knapp (eller samma ställe) inom 450 ms räknas inte:
+     ett drag som görs två gånger, en knapp som dyker upp under fingret. När spelet går vidare av
+     sig självt (Kottens tur är slut, ett nytt kort kommer, slutknapparna kommer) räknas inga tryck
+     alls på 450 ms – VL.sparr(). */
+  var SPARR = 450, sparrTill = 0, senastTryck = null, stoppaKlick = false;
+  function sparr(ms) { sparrTill = Date.now() + (ms || SPARR); }
+  function tryckNyckel(t) {
+    var k = ['p', 'i', 'id', 'n'].map(function (a) { return t.getAttribute('data-' + a); }).join('|');
+    return k === '|||' ? null : k;
+  }
+  document.addEventListener('pointerdown', function (e) {
+    var t = e.target && e.target.closest && e.target.closest('button, [data-visa], [data-p], [data-id], [data-i], [data-n]');
+    if (!t) return;
+    var nu = Date.now(), nyckel = tryckNyckel(t), f = senastTryck;
+    var igen = f && nu - f.t < SPARR && (nyckel !== null && f.nyckel !== null ? nyckel === f.nyckel :
+      Math.abs(e.clientX - f.x) < 40 && Math.abs(e.clientY - f.y) < 40);
+    if (nu < sparrTill || igen) {
+      stoppaKlick = true;
+      e.stopImmediatePropagation(); e.preventDefault();
+      return;
+    }
+    stoppaKlick = false;
+    senastTryck = { t: nu, x: e.clientX, y: e.clientY, nyckel: nyckel };
+  }, true);
+  document.addEventListener('click', function (e) {
+    var stopp = stoppaKlick;
+    stoppaKlick = false;
+    if (stopp && e.detail) { e.stopImmediatePropagation(); e.preventDefault(); }
+  }, true);
+
   /* ---- screens ----------------------------------------------------------------------- */
   var lyssnare = [];
   function visa(id) {
@@ -200,7 +232,7 @@
   }
 
   window.VL = {
-    ursprung: ursprung, visa: visa, ljud: ljud, fest: fest, esc: esc, avstandKm: avstandKm,
+    ursprung: ursprung, visa: visa, ljud: ljud, fest: fest, esc: esc, avstandKm: avstandKm, sparr: sparr,
     narVisas: function (f) { lyssnare.push(f); },
     tyst: function (v) { tyst = !!v; }
   };

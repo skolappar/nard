@@ -313,7 +313,7 @@ function nyttSpel(mode, niva) {
   G.fas = 'start'; G.tarn = [a, b]; G.kvar = [];
   uppdatera(true);
   const kod = G.kod;
-  setTimeout(() => { if (kod === G.kod) borjaTur([a, b], true); }, snabb ? 0 : 2200);
+  setTimeout(() => { if (kod === G.kod) { VL.sparr(); borjaTur([a, b], true); } }, snabb ? 0 : 2200);
 }
 
 function borjaTur(t, start) {
@@ -427,6 +427,7 @@ async function kottenSpelar() {
 }
 
 function nastaTur() {
+  VL.sparr();
   G.tur = 1 - G.tur;
   G.fas = 'kasta'; G.tarn = []; G.kvar = []; G.lag = []; G.vald = null; G.angra = []; G.nyss = null;
   const nm = NAMN();
@@ -447,6 +448,7 @@ function nastaTur() {
 
 function slut(p) {
   G.fas = 'slut'; G.vinnare = p;
+  VL.sparr();
   const nm = NAMN();
   if (arKotten(p)) prat('Jag fick ut alla mina pjäser först. Bra kämpat! Vill du spela igen?', 'jublar-utan');
   else {
@@ -487,12 +489,14 @@ const TUT = [
     efterKast: '6 och 4. Tryck på en pjäs och sedan på facket längst ut för att flytta ut den.' }
 ];
 function tutStart() {
+  VL.sparr();
   const t = TUT[G.tut];
   G.s = lage(t.lage); G.tur = 0; G.fas = 'kasta'; G.tarn = []; G.kvar = []; G.lag = []; G.vald = null; G.angra = []; G.nyss = null;
   prat(t.text);
   uppdatera(false);
 }
 function tutNasta() {
+  VL.sparr();
   G.tut++;
   if (G.tut >= TUT.length) {
     G.tut = -1; G.fas = 'slut'; G.vinnare = 0;
