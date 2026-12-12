@@ -1,19 +1,28 @@
 # Nard
 
-Brädspelet från Persien/Iran (*takhte nard*; *tavla* i Turkiet, *backgammon* i Europa) för åk 4–9, en del av
-serien **Världens spel** på Skolappar. Två tärningar, femton pjäser var, slå ut ensamma pjäser och få ut alla först.
-Inga insatser och ingen dubbleringstärning.
+Nard (takhte nard) är brädspelet från Persien, släkt med backgammon. Två tärningar, 15 pjäser var, slå ut ensamma pjäser och flytta hem först. Lär dig spelet, spela mot Kotten eller två på samma skärm. Sannolikhet och huvudräkning. Utan pengar och utan dubbleringskub. Fungerar offline.
 
-- `index.html` – sidan: meny, brädet, "Var kommer spelet ifrån?" och rutan "För dig som är vuxen".
-- `app.js` – motorn (rena funktioner), spelet, handledningen, Kotten och testkroken `window.__nard`.
-- `spel.css` – brädets utseende. Brädet ritas liggande (24 spetsar i två rader) och vrids ett kvarts varv på
-  stående skärmar – utom på telefoner där det liggande brädet ger större spetsar. Storleken sätts av
-  `VL.passa` så att tärningarna och Kasta alltid syns utan att man scrollar. `varlden.js` + `varlden.css` – seriens gemensamma ram, samma filer i alla spel i serien.
-- `kotten.js`, `kotten/` – maskoten, `sma-ljud.js` – tyst pet-lager.
-- `larare.html` – för lärare: regler, vad eleven tränar, Lgr22, historia med källor, AI.
-- `sw.js`, `manifest.webmanifest` – fungerar offline. Inga anrop till nätet när man spelar.
-- `verktyg/bilder.cjs` – gör `delningsbild.png`, `icon-180.png`, `icon-512.png` med Playwright.
-- `Dockerfile`, `deploy/nginx.conf` – som i de andra apparna.
+![Nard](https://www.skolappar.org/images/092980070b482f91ba9b0d7048153499.png)
+
+**Spela:** https://nard.skolappar.org · **På Skolappar:** [skolappar.org/app/nard](https://www.skolappar.org/app/nard) · öppen källkod (MIT)
+
+## Läroplanen
+
+Nard är gjord efter svensk läroplan (Lgr22) men är ännu inte kopplad till ett visst centralt innehåll på Skolappar.
+
+## Om Skolappar
+
+Nard är en av apparna på [Skolappar](https://www.skolappar.org) – enkla pedagogiska appar som föräldrar bygger för att göra lärande tillgängligt för alla barn. Apparna följer svensk läroplan (Lgr22), är gratis att använda och är öppen källkod. Nard körs på [Shipholm](https://shipholm.com), som driftar appar på servrar i EU.
+
+## Kör lokalt
+
+Vanlig HTML, CSS och JavaScript utan byggsteg. Servera mappen med valfri webbserver:
+
+```bash
+python3 -m http.server 8080
+```
+
+Det finns också en `Dockerfile` för att köra appen i en container.
 
 ## Regler (så som appen spelar dem)
 
@@ -53,3 +62,13 @@ Texten, reglerna, bilderna och spelets uppbyggnad gjordes med hjälp av AI när 
 färdiga i appen. Inget skickas till någon AI när eleven spelar, inget data lämnar enheten och eleven
 kan därför aldrig få ett oväntat svar. Kotten är vanlig kod (Snäll: slumpvis tillåtet drag; Klurig: bästa
 slutläge enligt en enkel värdering, ett drag framåt).
+
+## Bygg en egen app
+
+Koppla din AI-agent (Claude, ChatGPT, Cursor med flera) till `https://www.skolappar.org/mcp`. Agenten får byggguiden, färdiga startmallar, maskoten Kotten och kontrollerna, och den skickar in den färdiga appen för granskning.
+
+Appen kan publiceras var som helst med en publik https-adress. [Shipholm](https://shipholm.com) är gjort för det: agenten publicerar i ett steg, varje push till `main` blir en ny version och appen körs i Europa.
+
+## Licens
+
+Koden är öppen källkod under MIT-licensen – se [LICENSE](LICENSE).
