@@ -478,7 +478,7 @@ function lage(spec) {
 /* points here are the light side's numbers 1–24 */
 const TUT = [
   { lage: { v: { 13: 2, 8: 1 }, m: { 19: 3, 1: 2 } }, tarn: [3, 1],
-    text: 'Dina pjäser är ljusa. De går från spets 24 uppe till höger, åt vänster, ner och till höger mot spets 1. Tryck på Kasta tärningarna.',
+    text: 'Dina pjäser är ljusa. De går från spets 24 mot spets 1 och följer siffrorna nedåt: 24, 23, 22 … Tryck på Kasta tärningarna.',
     efterKast: '3 och 1. Tryck på en pjäs som har en gul ring, sedan på en spets som lyser. Du får flytta en pjäs 3 steg och en pjäs 1 steg.' },
   { lage: { v: { 13: 2 }, m: { 8: 2, 19: 3 } }, tarn: [5, 2],
     text: 'På spets 8 står två mörka pjäser. Då är spetsen stängd – där får du inte landa. Kasta!',
@@ -487,7 +487,7 @@ const TUT = [
     text: 'Kottens pjäs på spets 7 står ensam. En ensam pjäs kan slås ut! Kasta.',
     efterKast: '4 och 3. Flytta pjäsen på 11 fyra steg till 7 – då slår du ut Kottens pjäs.' },
   { lage: { bar: 1, v: { 6: 2 }, m: { 3: 2, 4: 2 } }, tarn: [3, 5],
-    text: 'Nu är det du som blev utslagen. Din pjäs står på baren i mitten och måste in först, i Kottens hemfält uppe till höger. Kasta!',
+    text: 'Nu är det du som blev utslagen. Din pjäs står på baren i mitten och måste in först, i Kottens hemfält, spets 19–24. Kasta!',
     efterKast: '3 och 5. Pjäsen går in på spets 22 med trean eller på spets 20 med femman. Tryck på spetsen som lyser.' },
   { lage: { v: { 13: 2, 8: 2 }, m: { 19: 2 } }, tarn: [2, 2],
     text: 'Om båda tärningarna visar samma tal får du flytta fyra gånger. Kasta!' },
